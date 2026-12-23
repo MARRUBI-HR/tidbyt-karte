@@ -1,0 +1,42 @@
+
+load("encoding/base64.star", "base64")
+load("render.star", "render")
+KARTE = json_karte
+UKUPNO = json_ukupno
+PROMJENA = json_promjena
+
+def frame(k, i, step):
+    art = render.Image(src = base64.decode(k["img"]), width = 23, height = 32) if k["img"] else render.Box(width = 23, height = 32, color = "#335", child = render.Text("?"))
+    if step < 8:
+        art = render.Stack(children = [art, render.Padding(pad = (step * 3, 0, 0, 0), child = render.Box(width = 2, height = 32, color = "#fff8"))])
+    return render.Row(children = [
+        art,
+        render.Padding(pad = (2, 2, 0, 0), child = render.Column(children = [
+            render.Text(k["ime"][:10], font = "tom-thumb"),
+            render.Box(width = 1, height = 3),
+            render.Text(k["cijena"], font = "6x13" if len(k["cijena"]) <= 6 else "tb-8", color = "#fd0"),
+            render.Box(width = 1, height = 3),
+            render.Text("TOP %d" % (i + 1), font = "tom-thumb", color = "#6cf"),
+        ])),
+    ])
+
+def pokemon(k):
+    return render.Row(children = [
+        render.Image(src = base64.decode(k["img"]), width = 23, height = 32) if k["img"] else render.Box(width = 23, height = 32, color = "#335", child = render.Text("?")),
+        render.Box(width = 41, height = 32, child = render.Image(src = base64.decode(k["spr"]), width = k["sw"], height = k["sh"])),
+    ])
+
+def main():
+    frames = []
+    for i, k in enumerate(KARTE):
+        if k["spr"]:
+            frames += [frame(k, i, s) for s in range(12)] + [pokemon(k)] * 14
+        else:
+            frames += [frame(k, i, s) for s in range(26)]
+    kraj = render.Box(child = render.Column(cross_align = "center", children = [
+        render.Text("COLLECTION", font = "tom-thumb"),
+        render.Text(UKUPNO, font = "6x13", color = "#fd0"),
+        render.Text(PROMJENA, font = "tom-thumb", color = "#f44" if PROMJENA.startswith("-") else "#3d5"),
+    ]))
+    frames += [kraj] * 20
+    return render.Root(delay = 100, show_full_animation = True, child = render.Animation(children = frames))
