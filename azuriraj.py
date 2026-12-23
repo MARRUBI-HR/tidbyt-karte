@@ -41,5 +41,5 @@ if abs(ukupno - prije) >= 0.005:
 kod = open("predlozak.txt").read()
 kod = kod.replace("json_karte", json.dumps(karte)).replace("json_ukupno", json.dumps(novac(ukupno, d["valuta"]))).replace("json_promjena", json.dumps(promjena))
 open("karte.star", "w").write(kod)
-subprocess.run(["./pixlet", "render", "karte.star", "-o", "karte.webp"], check=True)
+subprocess.run(["./pixlet", "render", "karte.star", "-d", "30000", "-o", "karte.webp"], check=True)
 json.dump({"sada": ukupno, "prije": prije}, open("stanje.json", "w"))

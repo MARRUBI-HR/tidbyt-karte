@@ -30,13 +30,13 @@ def main():
     frames = []
     for i, k in enumerate(KARTE):
         if k["spr"]:
-            frames += [frame(k, i, s) for s in range(12)] + [pokemon(k)] * 14
+            frames += [frame(k, i, s) for s in range(25)] + [pokemon(k)] * 25
         else:
-            frames += [frame(k, i, s) for s in range(26)]
+            frames += [frame(k, i, s) for s in range(50)]
     kraj = render.Box(child = render.Column(cross_align = "center", children = [
         render.Text("COLLECTION", font = "tom-thumb"),
         render.Text(UKUPNO, font = "6x13", color = "#fd0"),
         render.Text(PROMJENA, font = "tom-thumb", color = "#f44" if PROMJENA.startswith("-") else "#3d5"),
     ]))
-    frames += [kraj] * 20
+    frames += [kraj] * 30
     return render.Root(delay = 100, show_full_animation = True, child = render.Animation(children = frames))
