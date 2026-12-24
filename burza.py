@@ -296,7 +296,7 @@ def main():
     stranice = (len(L) + 1) // 2
     for i in range(stranice):
         par = [stavka(r) for r in L[i * 2:i * 2 + 2]]
-        frames += [render.Column(children = [par[0], render.Box(width = 64, height = 4)] + par[1:])] * max(8, 140 // stranice)
+        frames += [render.Column(children = [par[0], render.Box(width = 64, height = 4)] + par[1:])] * 25  # 2.5 s per page
     if P[2:]:
         frames += [par_pokemona(P[2:])] * 15
     return render.Root(delay = 100, show_full_animation = True, child = render.Animation(children = frames))
@@ -381,7 +381,7 @@ def build():
     kod = 'load("encoding/json.star", "json")\nPODACI = %s\n' % json.dumps(json.dumps(podaci)) + STAR
     with open("karte.star", "w") as f:
         f.write(kod)
-    subprocess.run(["./pixlet", "render", "karte.star", "-d", "30000", "-o", "karte.webp"], check=True)
+    subprocess.run(["./pixlet", "render", "karte.star", "-d", "60000", "-o", "karte.webp"], check=True)
     for ime, sadrzaj in (("povijest.json", povijest), ("mapa.json", mapa)):
         with open(ime, "w") as f:
             json.dump(sadrzaj, f)
