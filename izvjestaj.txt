@@ -1,15 +1,15 @@
 OK  | 30th Celebration Elite Trainer Box | 30th Celebration Elite Trainer Box | csv 120.71 | now 120.67 | 7d +4.6%
-OK  | Astral Radiance Premium Checklane Blister [Feraligatr] | Astral Radiance Premium Checklane Blister [Feraligatr] | csv 28.53 | now 24.95 | 7d +0.0%
+OK  | Astral Radiance Premium Checklane Blister [Feraligatr] | Astral Radiance Premium Checklane Blister [Feraligatr] | csv 28.53 | now 24.95 | 7d 0.0%
 OK  | Black Bolt Elite Trainer Box | Black Bolt Elite Trainer Box | csv 162.40 | now 162.21 | 7d +0.4%
 NOT FOUND | Brilliant Stars Premium Checklane Blister [Hydreigon] | - | csv 24.99 | now 24.99 | 7d --
 NOT FOUND | Brilliant Stars Premium Checklane Blister [Salamence] | - | csv 17.45 | now 17.45 | 7d --
-OK  | Cosmic Eclipse Booster Box | Cosmic Eclipse Booster Box | csv 4623.64 | now 4332.89 | 7d +0.0%
+OK  | Cosmic Eclipse Booster Box | Cosmic Eclipse Booster Box | csv 4623.64 | now 4332.89 | 7d 0.0%
 NOT FOUND | Crimson Invasion 3 Pack Blister [Lucario] | - | csv 60.00 | now 60.00 | 7d --
 OK  | Detective Pikachu Case File | Detective Pikachu Case File | csv 141.00 | now 141.00 | 7d -1.2%
 OK  | Fossil Booster Pack [Unlimited Edition] | Fossil Booster Pack [Unlimited Edition] | csv 343.70 | now 343.70 | 7d +0.5%
 NOT FOUND | Fusion Strike Premium Checklane Blister [Rillaboom] | - | csv 24.99 | now 24.99 | 7d --
-OK  | Jungle Booster Pack [Unlimited Edition] | Jungle Booster Pack [Unlimited Edition] | csv 335.22 | now 335.22 | 7d +0.0%
-OK  | Mega Evolution Booster Box Case | Mega Evolution Booster Box Case | csv 1953.19 | now 1953.19 | 7d +0.0%
+OK  | Jungle Booster Pack [Unlimited Edition] | Jungle Booster Pack [Unlimited Edition] | csv 335.22 | now 335.22 | 7d 0.0%
+OK  | Mega Evolution Booster Box Case | Mega Evolution Booster Box Case | csv 1953.19 | now 1953.19 | 7d 0.0%
 OK  | Paradox Rift Single Pack Blister [Pineco] | Paradox Rift Single Pack Blister [Pineco] | csv 10.89 | now 10.89 | 7d -0.4%
 OK  | Paradox Rift Single Pack Blister [Sinistea] | Paradox Rift Single Pack Blister [Sinistea] | csv 10.84 | now 10.84 | 7d -0.7%
 OK  | Pitch Black Booster Box Case | Pitch Black Booster Box Case | csv 990.33 | now 990.33 | 7d -0.4%
