@@ -2,19 +2,20 @@ name: karte
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "30 21 * * *"
 permissions:
   contents: write
 jobs:
-  karte:
+  burza:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: which 7z || (sudo apt-get update && sudo apt-get install -y p7zip-full)
       - run: curl -sSfL https://github.com/tidbyt/pixlet/releases/download/v0.34.0/pixlet_0.34.0_linux_amd64.tar.gz | tar xz pixlet
-      - run: python3 azuriraj.py
+      - run: python3 burza.py --build
       - run: |
           git config user.name karte-bot
           git config user.email karte-bot@users.noreply.github.com
-          git add karte.webp stanje.json
+          git add karte.webp povijest.json mapa.json izvjestaj.txt
           git diff --cached --quiet || git commit -m "update"
           git push
