@@ -25,6 +25,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: which 7z || (sudo apt-get update && sudo apt-get install -y p7zip-full)
       - run: curl -sSfL https://github.com/tidbyt/pixlet/releases/download/v0.34.0/pixlet_0.34.0_linux_amd64.tar.gz | tar xz pixlet
+      - run: python3 -m pip install --break-system-packages pillow || python3 -m pip install pillow
       - run: python3 burza.py --build
       - run: |
           git config user.name karte-bot
@@ -165,7 +166,9 @@ def novac(x):
     return (("{:,.0f}" if x >= 1000 else "{:.2f}" if x < 100 else "{:.0f}").format(x)) + "$"
 
 def posto(p):
-    return "--" if p is None else "%+.1f%%" % p
+    if p is None:
+        return "--"
+    return "0.0%" if abs(p) < 0.05 else "%+.1f%%" % p
 
 def boja(p):
     return "#888" if p is None or abs(p) < 0.05 else ("#3d5" if p > 0 else "#f44")
@@ -218,6 +221,53 @@ SETOVI = {"30th Celebration": "30th Celeb.", "Astral Radiance": "Astral Rad.", "
           "Cosmic Eclipse": "Cosmic Ecl.", "Crimson Invasion": "Crimson Inv.", "Detective Pikachu": "Detective P.",
           "Fusion Strike": "Fusion Strk", "Silver Tempest": "Silver Temp.", "Mega Evolution": "Mega Evo"}
 
+def boja_cijene(p):
+    return "#fd0" if p is None or abs(p) < 0.05 else boja(p)
+
+# Pokemon uz proizvod: prvo po imenu proizvoda, inace maskota seta
+PO_IMENU = {"Feraligatr": 160, "Hydreigon": 635, "Salamence": 373, "Lucario": 448, "Rillaboom": 812,
+            "Pineco": 204, "Sinistea": 854, "Alakazam": 65, "Zapdos": 145, "Poster": 150, "Binder": 151}
+PO_SETU = {"30th": 25, "Black Bolt": 644, "White Flare": 643, "Cosmic Eclipse": 493, "Detective": 25,
+           "Fossil": 142, "Jungle": 123, "Mega Evolution": 448, "Pitch Black": 491, "Silver Tempest": 249,
+           "Triumphant": 94, "151": 151}
+
+def pokemon_za(set_, ime):
+    for tablica, gdje in ((PO_IMENU, ime), (PO_SETU, set_ + " " + ime)):
+        for k, v in tablica.items():
+            if k.lower() in gdje.lower():
+                return v
+    return 25
+
+def sprite(pid, sirina, visina):
+    for put in ("versions/generation-v/black-white/animated/%d.gif", "other/showdown/%d.gif", "%d.png"):
+        try:
+            data = dohvati(SPRITE + put % pid)
+        except Exception:
+            continue
+        if data[:3] == b"GIF":
+            w, h = int.from_bytes(data[6:8], "little"), int.from_bytes(data[8:10], "little")
+        else:
+            w, h = int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+        f = min(sirina / w, visina / h)
+        return [base64.b64encode(data).decode(), max(1, int(w * f)), max(1, int(h * f))]
+    print("no sprite", pid)
+    return None
+
+# Tidbyt s ovim firmwareom mijenja boje (crveno -> zeleno -> plavo), pa ih unaprijed okrenemo
+ZAMJENA_BOJA = True
+
+def okreni_boje(put):
+    from PIL import Image
+    im = Image.open(put)
+    slike, trajanja = [], []
+    for i in range(im.n_frames):
+        im.seek(i)
+        im.load()
+        r, g, b = im.convert("RGB").split()
+        slike.append(Image.merge("RGB", (g, b, r)))
+        trajanja.append(im.info.get("duration", 100))
+    slike[0].save(put, "WEBP", save_all=True, append_images=slike[1:], duration=trajanja, loop=0, lossless=True)
+
 def nazivi(set_, ime):
     if ime in NAZIVI:
         return NAZIVI[ime]
@@ -258,16 +308,17 @@ def ukupno():
     u = D["u"]
     return render.Column(children = [
         render.Row(expanded = True, main_align = "space_between", children = [txt("SEALED", "#6cf"), txt(u["d7"], u["b7"])]),
-        render.Text(u["c"], font = "6x13", color = "#fd0"),
-        graf(u["g"], 64, 13, u["b30"]),
+        render.Text(u["c"], font = "6x13", color = u["cb"]),
+        graf(u["g"], 64, 13, u["b7"]),
     ])
 
 def mover(m):
-    art = render.Image(src = base64.decode(m["img"]), width = 22, height = 32) if m["img"] else render.Box(width = 22, height = 32, color = "#223")
+    p = m["pk"]
+    art = render.Box(width = 22, height = 32, child = render.Image(src = base64.decode(p[0]), width = p[1], height = p[2])) if p else render.Box(width = 22, height = 32)
     return render.Row(children = [art, render.Padding(pad = (2, 0, 0, 0), child = render.Column(children = [
         txt(m["n"]),
         txt(m["n2"]),
-        txt(m["c"], "#fd0"),
+        txt(m["c"], m["cb"]),
         txt(m["d7"], m["b7"]),
         graf(m["g"], 40, 8, m["b7"]),
     ]))])
@@ -278,7 +329,7 @@ def red(lijevo, desno, c):
 def stavka(r):
     return render.Column(children = [
         txt(r[0][:16]),
-        render.Box(width = 64, height = 8, child = render.Row(expanded = True, main_align = "space_between", children = [txt(r[1], "#fd0"), txt(r[2], r[3])])),
+        render.Box(width = 64, height = 8, child = render.Row(expanded = True, main_align = "space_between", children = [txt(r[1], r[4]), txt(r[2], r[3])])),
     ])
 
 def par_pokemona(p):
@@ -341,7 +392,7 @@ def build():
         if pid:
             povijest.setdefault(danas.isoformat(), {})[pid] = cijena
         s, n = kratko(set_, ime)
-        r = {"set": s, "l": nazivi(set_, ime), "kol": kol, "c": cijena, "s7": None, "s30": None, "g": [], "m": m if pid else None}
+        r = {"set": s, "pk": pokemon_za(set_, ime), "l": nazivi(set_, ime), "kol": kol, "c": cijena, "s7": None, "s30": None, "g": [], "m": m if pid else None}
         if pid:
             r["s7"], r["s30"] = stara(pid, 7), stara(pid, 30)
             r["g"] = [povijest[d][pid] for d in sorted(povijest) if pid in povijest[d]]
@@ -356,12 +407,7 @@ def build():
 
     movers = []
     for r in sorted((r for r in redovi if r["p7"] is not None), key=lambda r: -abs(r["p7"]))[:4]:
-        img = ""
-        try:
-            img = base64.b64encode(dohvati(r["m"]["slika"])).decode()
-        except Exception as e:
-            print("no image", r["n"], e)
-        movers.append({"n": r["l"][0], "n2": r["l"][1], "img": img, "c": novac(r["c"]),
+        movers.append({"n": r["l"][0], "n2": r["l"][1], "pk": sprite(r["pk"], 22, 32), "c": novac(r["c"]), "cb": boja_cijene(r["p7"]),
                        "d7": posto(r["p7"]), "b7": boja(r["p7"]), "g": r["g"]})
     setovi = []
     for s in {r["set"] for r in redovi}:
@@ -373,15 +419,17 @@ def build():
     zbroj = []
     for d in dani:
         zbroj.append(sum(povijest[d].get(str(r["m"]["pid"]), r["c"]) * r["kol"] if r["m"] else r["c"] * r["kol"] for r in redovi))
-    p7, p30 = promjena(redovi, "s7"), promjena(redovi, "s30")
-    podaci = {"u": {"c": novac(sum(r["c"] * r["kol"] for r in redovi)), "d7": posto(p7), "b7": boja(p7), "b30": boja(p30), "g": zbroj},
+    p7 = promjena(redovi, "s7")
+    podaci = {"u": {"c": novac(sum(r["c"] * r["kol"] for r in redovi)), "d7": posto(p7), "b7": boja(p7), "cb": boja_cijene(p7), "g": zbroj},
               "movers": movers, "setovi": setovi, "parada": parada(danas),
-              "lista": [[r["l"][2], novac(r["c"]), posto(r["p7"]), boja(r["p7"])]
+              "lista": [[r["l"][2], novac(r["c"]), posto(r["p7"]), boja(r["p7"]), boja_cijene(r["p7"])]
                         for r in sorted(redovi, key=lambda r: -(r["p7"] if r["p7"] is not None else -999))]}
     kod = 'load("encoding/json.star", "json")\nPODACI = %s\n' % json.dumps(json.dumps(podaci)) + STAR
     with open("karte.star", "w") as f:
         f.write(kod)
     subprocess.run(["./pixlet", "render", "karte.star", "-d", "60000", "-o", "karte.webp"], check=True)
+    if ZAMJENA_BOJA:
+        okreni_boje("karte.webp")
     for ime, sadrzaj in (("povijest.json", povijest), ("mapa.json", mapa)):
         with open(ime, "w") as f:
             json.dump(sadrzaj, f)
