@@ -1,23 +1,23 @@
-OK  | 30th Celebration Elite Trainer Box | 30th Celebration Elite Trainer Box | csv 120.71 | now 119.67 | 7d +3.3%
+OK  | 30th Celebration Elite Trainer Box | 30th Celebration Elite Trainer Box | csv 120.71 | now 119.26 | 7d +2.1%
 OK  | Astral Radiance Premium Checklane Blister [Feraligatr] | Astral Radiance Premium Checklane Blister [Feraligatr] | csv 28.53 | now 24.95 | 7d 0.0%
-OK  | Black Bolt Elite Trainer Box | Black Bolt Elite Trainer Box | csv 162.40 | now 162.41 | 7d +0.2%
+OK  | Black Bolt Elite Trainer Box | Black Bolt Elite Trainer Box | csv 162.40 | now 159.41 | 7d -0.2%
 NOT FOUND | Brilliant Stars Premium Checklane Blister [Hydreigon] | - | csv 24.99 | now 24.99 | 7d --
 NOT FOUND | Brilliant Stars Premium Checklane Blister [Salamence] | - | csv 17.45 | now 17.45 | 7d --
 OK  | Cosmic Eclipse Booster Box | Cosmic Eclipse Booster Box | csv 4623.64 | now 4332.89 | 7d 0.0%
 NOT FOUND | Crimson Invasion 3 Pack Blister [Lucario] | - | csv 60.00 | now 60.00 | 7d --
-OK  | Detective Pikachu Case File | Detective Pikachu Case File | csv 141.00 | now 141.00 | 7d -1.2%
+OK  | Detective Pikachu Case File | Detective Pikachu Case File | csv 141.00 | now 140.00 | 7d -1.9%
 OK  | Fossil Booster Pack [Unlimited Edition] | Fossil Booster Pack [Unlimited Edition] | csv 343.70 | now 343.70 | 7d +0.7%
 NOT FOUND | Fusion Strike Premium Checklane Blister [Rillaboom] | - | csv 24.99 | now 24.99 | 7d --
 OK  | Jungle Booster Pack [Unlimited Edition] | Jungle Booster Pack [Unlimited Edition] | csv 335.22 | now 335.22 | 7d 0.0%
-OK  | Mega Evolution Booster Box Case | Mega Evolution Booster Box Case | csv 1953.19 | now 1953.19 | 7d 0.0%
-OK  | Paradox Rift Single Pack Blister [Pineco] | Paradox Rift Single Pack Blister [Pineco] | csv 10.89 | now 10.89 | 7d -0.4%
-OK  | Paradox Rift Single Pack Blister [Sinistea] | Paradox Rift Single Pack Blister [Sinistea] | csv 10.84 | now 10.84 | 7d -0.7%
+OK  | Mega Evolution Booster Box Case | Mega Evolution Booster Box Case | csv 1953.19 | now 1951.43 | 7d -0.1%
+OK  | Paradox Rift Single Pack Blister [Pineco] | Paradox Rift Single Pack Blister [Pineco] | csv 10.89 | now 11.29 | 7d +3.3%
+OK  | Paradox Rift Single Pack Blister [Sinistea] | Paradox Rift Single Pack Blister [Sinistea] | csv 10.84 | now 10.84 | 7d -0.9%
 OK  | Pitch Black Booster Box Case | Pitch Black Booster Box Case | csv 990.33 | now 988.61 | 7d -0.4%
-OK  | Silver Tempest Booster Pack | Silver Tempest Booster Pack | csv 14.89 | now 15.14 | 7d +0.1%
-OK  | 151: Alakazam ex Collection | 151: Alakazam ex Collection | csv 117.30 | now 117.41 | 7d 0.0%
-OK  | 151 Binder Collection | 151 Binder Collection | csv 203.40 | now 203.47 | 7d -0.5%
-OK  | 151 Poster Collection | 151 Poster Collection | csv 76.06 | now 75.14 | 7d -1.5%
+OK  | Silver Tempest Booster Pack | Silver Tempest Booster Pack | csv 14.89 | now 15.14 | 7d +0.7%
+OK  | 151: Alakazam ex Collection | 151: Alakazam ex Collection | csv 117.30 | now 117.45 | 7d +0.2%
+OK  | 151 Binder Collection | 151 Binder Collection | csv 203.40 | now 203.47 | 7d 0.0%
+OK  | 151 Poster Collection | 151 Poster Collection | csv 76.06 | now 75.77 | 7d 0.0%
 OK  | 151: Zapdos ex Collection | 151: Zapdos ex Collection | csv 107.73 | now 107.83 | 7d +0.6%
 NOT FOUND | Triumphant Blister Pack | - | csv 1228.73 | now 1228.73 | 7d --
-OK  | White Flare Booster Bundle | White Flare Booster Bundle | csv 86.16 | now 87.00 | 7d +0.2%
-OK  | White Flare Tech Sticker Collection | White Flare Tech Sticker Collection | csv 41.40 | now 41.32 | 7d -2.4%
+OK  | White Flare Booster Bundle | White Flare Booster Bundle | csv 86.16 | now 88.04 | 7d +3.1%
+OK  | White Flare Tech Sticker Collection | White Flare Tech Sticker Collection | csv 41.40 | now 41.32 | 7d -0.2%
