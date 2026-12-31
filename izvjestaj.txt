@@ -1,6 +1,6 @@
-OK  | 30th Celebration Elite Trainer Box | 30th Celebration Elite Trainer Box | csv 120.71 | now 122.56 | 7d +1.6%
+OK  | 30th Celebration Elite Trainer Box | 30th Celebration Elite Trainer Box | csv 120.71 | now 127.49 | 7d +5.7%
 OK  | Astral Radiance Premium Checklane Blister [Feraligatr] | Astral Radiance Premium Checklane Blister [Feraligatr] | csv 28.53 | now 24.95 | 7d 0.0%
-OK  | Black Bolt Elite Trainer Box | Black Bolt Elite Trainer Box | csv 162.40 | now 172.45 | 7d +6.3%
+OK  | Black Bolt Elite Trainer Box | Black Bolt Elite Trainer Box | csv 162.40 | now 171.65 | 7d +5.8%
 NOT FOUND | Brilliant Stars Premium Checklane Blister [Hydreigon] | - | csv 24.99 | now 24.99 | 7d --
 NOT FOUND | Brilliant Stars Premium Checklane Blister [Salamence] | - | csv 17.45 | now 17.45 | 7d --
 OK  | Cosmic Eclipse Booster Box | Cosmic Eclipse Booster Box | csv 4623.64 | now 4332.89 | 7d 0.0%
@@ -12,12 +12,12 @@ OK  | Jungle Booster Pack [Unlimited Edition] | Jungle Booster Pack [Unlimited E
 OK  | Mega Evolution Booster Box Case | Mega Evolution Booster Box Case | csv 1953.19 | now 1951.43 | 7d -0.1%
 OK  | Paradox Rift Single Pack Blister [Pineco] | Paradox Rift Single Pack Blister [Pineco] | csv 10.89 | now 11.33 | 7d +4.0%
 OK  | Paradox Rift Single Pack Blister [Sinistea] | Paradox Rift Single Pack Blister [Sinistea] | csv 10.84 | now 10.74 | 7d -0.9%
-OK  | Pitch Black Booster Box Case | Pitch Black Booster Box Case | csv 990.33 | now 987.69 | 7d -0.3%
+OK  | Pitch Black Booster Box Case | Pitch Black Booster Box Case | csv 990.33 | now 985.91 | 7d -0.4%
 OK  | Silver Tempest Booster Pack | Silver Tempest Booster Pack | csv 14.89 | now 15.14 | 7d 0.0%
 OK  | 151: Alakazam ex Collection | 151: Alakazam ex Collection | csv 117.30 | now 117.49 | 7d +0.2%
 OK  | 151 Binder Collection | 151 Binder Collection | csv 203.40 | now 203.95 | 7d +0.2%
-OK  | 151 Poster Collection | 151 Poster Collection | csv 76.06 | now 77.04 | 7d +1.3%
-OK  | 151: Zapdos ex Collection | 151: Zapdos ex Collection | csv 107.73 | now 107.68 | 7d -0.1%
+OK  | 151 Poster Collection | 151 Poster Collection | csv 76.06 | now 77.12 | 7d +1.4%
+OK  | 151: Zapdos ex Collection | 151: Zapdos ex Collection | csv 107.73 | now 106.16 | 7d -1.5%
 NOT FOUND | Triumphant Blister Pack | - | csv 1228.73 | now 1228.73 | 7d --
-OK  | White Flare Booster Bundle | White Flare Booster Bundle | csv 86.16 | now 94.96 | 7d +9.7%
-OK  | White Flare Tech Sticker Collection | White Flare Tech Sticker Collection | csv 41.40 | now 41.54 | 7d +0.5%
+OK  | White Flare Booster Bundle | White Flare Booster Bundle | csv 86.16 | now 93.92 | 7d +8.5%
+OK  | White Flare Tech Sticker Collection | White Flare Tech Sticker Collection | csv 41.40 | now 41.40 | 7d +0.2%
